@@ -1,0 +1,38 @@
+@aspnet_api_HostAddress = http://localhost:5034
+
+GET {{aspnet_api_HostAddress}}/api/tasks
+Accept: application/json
+
+###
+
+GET {{aspnet_api_HostAddress}}/api/tasks/1
+Accept: application/json
+
+###
+
+POST {{aspnet_api_HostAddress}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Draft meeting notes",
+  "description": "Summarize takeaways from the client sync.",
+  "dueDateUtc": "2025-11-05T17:00:00Z"
+}
+
+###
+
+PUT {{aspnet_api_HostAddress}}/api/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Draft meeting notes",
+  "description": "Summarize takeaways and action items.",
+  "isCompleted": true,
+  "dueDateUtc": "2025-11-05T17:00:00Z"
+}
+
+###
+
+DELETE {{aspnet_api_HostAddress}}/api/tasks/1
+
+###
